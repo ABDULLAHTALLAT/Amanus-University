@@ -1,0 +1,14 @@
+.pulse{animation:none}
+[data-section]{outline:1px dashed transparent;outline-offset:-1px;min-height:48px}
+[data-section]:hover{outline-color:#7aa99c}
+[data-column]{min-height:48px;align-self:stretch}
+[data-column]:empty{border:2px dashed #b9cfc6;border-radius:8px;display:grid;place-items:center}
+[data-column]:empty::after{content:"اسحب عنصراً إلى هنا";color:#6d877e;font-size:.9rem}
+[data-widget]{position:relative;cursor:grab}
+[data-widget]:hover{outline:1px solid #2b8c7c}
+.is-selected{outline:3px solid #e3a92b!important;outline-offset:-3px}
+.drop-before{box-shadow:0 -4px 0 #e3a92b}
+.drop-after{box-shadow:0 4px 0 #e3a92b}
+.drop-into{background:rgba(227,169,43,.14)}
+[contenteditable]{outline:2px dashed #e3a92b;cursor:text}
+.canvas-empty{padding:90px 20px;text-align:center;color:#5b6d66}
