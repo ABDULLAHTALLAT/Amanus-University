@@ -26,6 +26,14 @@ Route::controller(SiteController::class)->group(function () {
     Route::get('/calendar', 'documents')->defaults('type', 'calendar')->name('calendar');
 });
 
+// Language switch: remembers the choice in the session, then returns to the previous page.
+Route::get('/lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, \App\Http\Middleware\SetLocale::SUPPORTED, true), 404);
+    session(['locale' => $locale]);
+
+    return redirect()->back(fallback: '/');
+})->name('lang');
+
 // Authentication. Accounts are created by the administration only (no public sign-up).
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

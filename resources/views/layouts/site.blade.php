@@ -5,7 +5,7 @@
 @push('scripts')<script src="{{ asset('assets/js/site.js') }}" defer></script>@endpush
 
 @section('body')
-    <a class="skip" href="#content">تجاوز إلى المحتوى</a>
+    <a class="skip" href="#content">{{ __('تجاوز إلى المحتوى') }}</a>
     @include('partials.header')
     <main id="content">@yield('content')</main>
     @include('partials.footer')
