@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Language lines: validation.
+ *
+ * @author abdullah
+ */
 return [
     'required' => 'حقل :attribute مطلوب.',
     'email' => 'أدخل بريداً إلكترونياً صحيحاً.',

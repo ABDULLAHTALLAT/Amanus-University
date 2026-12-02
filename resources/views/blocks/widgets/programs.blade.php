@@ -1,3 +1,4 @@
+{{-- View: blocks/widgets/programs. @author abdullah --}}
 @if ($p['title'])<h2 class="section-title" @if ($editing) data-edit="title" @endif>{{ $p['title'] }}</h2>@endif
 <div class="programs">
     @foreach (\App\Models\Program::query()->active()->when($p['type'] !== 'all', fn ($q) => $q->where('type', $p['type']))->get() as $program)

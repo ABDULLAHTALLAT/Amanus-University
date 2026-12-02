@@ -1,3 +1,4 @@
+{{-- View: site/program. @author abdullah --}}
 @extends('layouts.site')
 @section('title', $program->name.' | '.$settings->get('site_name'))
 @section('content')

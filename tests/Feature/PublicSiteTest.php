@@ -6,6 +6,11 @@ use App\Models\Program;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * PublicSiteTest.
+ *
+ * @author abdullah
+ */
 class PublicSiteTest extends TestCase
 {
     use RefreshDatabase;

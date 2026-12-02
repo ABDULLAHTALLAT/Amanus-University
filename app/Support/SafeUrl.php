@@ -2,9 +2,14 @@
 
 namespace App\Support;
 
-/** Allows only link targets that cannot execute script. */
+/**
+ * Allow-list checks for URLs entered by editors.
+ *
+ * @author abdullah
+ */
 final class SafeUrl
 {
+    /** Allows relative paths, anchors, http(s), mailto and tel only. */
     public static function link(mixed $url): string
     {
         $url = self::normalise($url);
@@ -17,6 +22,8 @@ final class SafeUrl
 
         return preg_match('~^(https?://|mailto:|tel:)~i', $url) ? $url : '';
     }
+
+    /** Allows local paths and https addresses only. */
 
     public static function image(mixed $url): string
     {

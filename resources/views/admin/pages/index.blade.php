@@ -1,3 +1,4 @@
+{{-- View: admin/pages/index. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'الصفحات والمحرر المرئي')
 @section('content')

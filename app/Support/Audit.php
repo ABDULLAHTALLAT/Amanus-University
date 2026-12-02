@@ -4,6 +4,11 @@ namespace App\Support;
 
 use App\Models\ActivityLog;
 
+/**
+ * Writes entries to the activity log.
+ *
+ * @author abdullah
+ */
 final class Audit
 {
     public static function log(string $action, ?string $subject = null, ?int $userId = null): void

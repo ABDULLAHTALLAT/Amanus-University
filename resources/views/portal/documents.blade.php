@@ -1,3 +1,4 @@
+{{-- View: portal/documents. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'خطتي وجداولي')
 @section('content')

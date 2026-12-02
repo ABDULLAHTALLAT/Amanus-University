@@ -1,3 +1,8 @@
+/**
+ * Visual page builder editor chrome.
+ *
+ * @author abdullah
+ */
 .builder{height:100vh;overflow:hidden;display:flex;flex-direction:column;background:#dfe6e1}
 button,input,select,textarea{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:9px 16px}

@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Migration: 2026_01_01_000020_create_courses_table.
+ *
+ * @author abdullah
+ */
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

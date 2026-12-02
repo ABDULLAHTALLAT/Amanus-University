@@ -1,3 +1,4 @@
+{{-- View: portal/grades. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'علاماتي')
 @section('content')

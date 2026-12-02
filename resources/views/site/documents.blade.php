@@ -1,3 +1,4 @@
+{{-- View: site/documents. @author abdullah --}}
 @extends('layouts.site')
 @section('title', $title.' | '.$settings->get('site_name'))
 @section('content')

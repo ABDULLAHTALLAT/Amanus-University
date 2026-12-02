@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+/**
+ * Page list, settings, home page choice and publishing state.
+ *
+ * @author abdullah
+ */
 class PageController extends Controller
 {
     public function index(): View

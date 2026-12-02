@@ -1,3 +1,4 @@
+{{-- View: site/news. @author abdullah --}}
 @extends('layouts.site')
 @section('title', 'الأخبار | '.$settings->get('site_name'))
 @section('content')

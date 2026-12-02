@@ -2,7 +2,11 @@
 
 namespace App\Support\Blocks;
 
-/** Parses the "a | b | c" list format used by repeater widgets. */
+/**
+ * Parser for the "a | b | c" text format used by list widgets.
+ *
+ * @author abdullah
+ */
 final class Lines
 {
     /** @return list<list<string>> */

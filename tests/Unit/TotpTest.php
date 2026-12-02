@@ -5,6 +5,11 @@ namespace Tests\Unit;
 use App\Support\Totp;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * TotpTest.
+ *
+ * @author abdullah
+ */
 class TotpTest extends TestCase
 {
     // Base32 of the RFC 6238 reference secret "12345678901234567890".

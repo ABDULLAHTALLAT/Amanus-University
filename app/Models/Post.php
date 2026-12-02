@@ -5,6 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * A news item or announcement shown on the website.
+ *
+ * @author abdullah
+ */
 class Post extends Model
 {
     protected $fillable = ['title', 'slug', 'category', 'excerpt', 'body', 'image', 'is_published', 'published_at'];

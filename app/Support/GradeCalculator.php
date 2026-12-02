@@ -3,13 +3,18 @@
 namespace App\Support;
 
 /**
- * University grading rules: practical (40) + theory (60), pass mark 60,
- * minimum attendance 70%. Theory-only courses are marked out of 100.
+ * Pure functions for the university grading rules.
+ *
+ * @author abdullah
  */
 final class GradeCalculator
 {
+    /** Practical 40 + theory 60 = 100; a course is passed from this total. */
     public const PASS_MARK = 60;
+    /** Below this attendance percentage the student is barred from the exam. */
     public const MIN_ATTENDANCE = 70;
+
+    /** Practical plus theory mark; null until every required mark exists. */
 
     public static function total(?float $practical, ?float $theory, bool $hasPractical): ?float
     {

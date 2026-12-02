@@ -1,3 +1,4 @@
+{{-- View: layouts/auth. @author abdullah --}}
 @extends('layouts.base')
 @push('styles')<link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}">@endpush
 @section('body-class', 'auth')

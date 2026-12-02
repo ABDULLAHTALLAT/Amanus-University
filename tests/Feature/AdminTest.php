@@ -10,6 +10,11 @@ use App\Support\AdminResources;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * AdminTest.
+ *
+ * @author abdullah
+ */
 class AdminTest extends TestCase
 {
     use RefreshDatabase;

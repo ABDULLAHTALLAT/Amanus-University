@@ -4,7 +4,11 @@ namespace App\Support;
 
 use App\Models\Setting;
 
-/** Request-scoped access to site options, falling back to schema defaults. */
+/**
+ * Request-scoped access to site options, with schema defaults as fallback.
+ *
+ * @author abdullah
+ */
 final class Settings
 {
     private ?array $values = null;
@@ -17,12 +21,15 @@ final class Settings
     public function all(): array
     {
         if ($this->values === null) {
+            // Schema defaults first, then stored values override them.
             $defaults = array_map(fn (array $field) => (string) $field[2], SettingsSchema::fields());
             $this->values = array_merge($defaults, Setting::query()->pluck('value', 'key')->map(fn ($v) => (string) $v)->all());
         }
 
         return $this->values;
     }
+
+    /** Stores several options and resets the request cache. */
 
     public function put(array $values): void
     {

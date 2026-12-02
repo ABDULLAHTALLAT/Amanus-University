@@ -1,3 +1,4 @@
+{{-- View: portal/payments. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'الرسوم والدفعات')
 @section('content')

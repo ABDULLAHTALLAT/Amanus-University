@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Seed data: posts.
+ *
+ * @author abdullah
+ */
 // [slug, title, category, date, summary, image]. Posts with only a known month use its first day.
 $up = 'https://amanusuniversity.com/wp-content/uploads/';
 

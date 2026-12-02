@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Anonymous class file: app.
+ *
+ * @author abdullah
+ */
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureTwoFactorChallengePassed;

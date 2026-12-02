@@ -1,3 +1,4 @@
+{{-- View: admin/dashboard. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'نظرة عامة')
 @section('content')

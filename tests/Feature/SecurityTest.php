@@ -11,6 +11,11 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
+/**
+ * SecurityTest.
+ *
+ * @author abdullah
+ */
 class SecurityTest extends TestCase
 {
     use RefreshDatabase;

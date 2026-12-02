@@ -7,6 +7,11 @@ use App\Support\Blocks\Lines;
 use App\Support\SafeUrl;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * BlockSanitizerTest.
+ *
+ * @author abdullah
+ */
 class BlockSanitizerTest extends TestCase
 {
     private function sanitize(array $widgets, array $settings = []): array

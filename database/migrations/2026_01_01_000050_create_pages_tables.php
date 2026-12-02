@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Migration: 2026_01_01_000050_create_pages_tables.
+ *
+ * @author abdullah
+ */
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

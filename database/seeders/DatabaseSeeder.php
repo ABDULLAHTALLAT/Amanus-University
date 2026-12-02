@@ -4,6 +4,11 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
+/**
+ * Entry point for seeding.
+ *
+ * @author abdullah
+ */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void

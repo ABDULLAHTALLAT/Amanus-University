@@ -1,3 +1,4 @@
+{{-- View: portal/transcript. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'كشف العلامات')
 @section('content')

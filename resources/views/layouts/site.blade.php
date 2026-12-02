@@ -1,3 +1,4 @@
+{{-- View: layouts/site. @author abdullah --}}
 @extends('layouts.base')
 
 @push('styles')<link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">@endpush

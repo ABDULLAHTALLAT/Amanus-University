@@ -1,3 +1,4 @@
+{{-- View: portal/grade-table. @author abdullah --}}
 <div class="table-wrap">
     <table>
         <thead><tr><th>المقرر</th><th>الساعات</th><th>عملي</th><th>نظري</th><th>المجموع</th><th>الحضور</th><th>النتيجة</th></tr></thead>

@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * A college (4 years) or institute (2 years) with its courses, staff and documents.
+ *
+ * @author abdullah
+ */
 class Program extends Model
 {
     public const TYPES = ['college' => 'كلية', 'institute' => 'معهد'];

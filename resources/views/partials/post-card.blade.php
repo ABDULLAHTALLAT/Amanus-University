@@ -1,3 +1,4 @@
+{{-- View: partials/post-card. @author abdullah --}}
 <article class="post-card">
     <a href="{{ route('post', $post->slug) }}">
         @if ($post->image)<img src="{{ $post->image }}" alt="" loading="lazy">@endif

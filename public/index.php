@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Anonymous class file: index.
+ *
+ * @author abdullah
+ */
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 

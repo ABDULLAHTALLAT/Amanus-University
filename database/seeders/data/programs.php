@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Seed data: programs.
+ *
+ * @author abdullah
+ */
 // Content collected from amanusuniversity.com. Courses are listed per year, then per semester, separated by "،".
 $img = 'https://amanusuniversity.com/wp-content/themes/AmanusUniversity/Source/images/Academic%20Branches/';
 

@@ -20,6 +20,11 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Generic list / create / edit / delete for every resource in AdminResources.
+ *
+ * @author abdullah
+ */
 class ResourceController extends Controller
 {
     public function index(Request $request, string $resource): View
@@ -92,7 +97,7 @@ class ResourceController extends Controller
         try {
             $record->delete();
         } catch (QueryException $e) {
-            // 23000: another table still references this row.
+            // SQLSTATE 23000 = integrity constraint: another table still references this row.
             if ($e->getCode() !== '23000') {
                 throw $e;
             }
@@ -116,6 +121,8 @@ class ResourceController extends Controller
         return $config;
     }
 
+    /** Base query limited to the resource scope (for example students only). */
+
     private function query(array $config): Builder
     {
         $query = $config['model']::query();
@@ -125,6 +132,8 @@ class ResourceController extends Controller
 
         return $query;
     }
+
+    /** Validates, cleans, and stores a record together with its relations. */
 
     private function save(Request $request, array $config, Model $record): void
     {
@@ -145,6 +154,7 @@ class ResourceController extends Controller
             array_map(fn ($f) => $f['label'], $fields),
         );
 
+        // $relations are synced after saving; $extra holds guarded columns set outside mass assignment.
         $relations = [];
         $extra = [];
         foreach ($fields as $name => $field) {
@@ -188,6 +198,7 @@ class ResourceController extends Controller
             $this->checkEnrollment($record, $data);
         }
 
+        // Record and relations are saved together or not at all.
         DB::transaction(function () use ($record, $data, $extra, $config, $relations) {
             $record->fill($data);
             $record->forceFill($extra + $config['force'])->save();
@@ -215,6 +226,8 @@ class ResourceController extends Controller
 
         return $extra;
     }
+
+    /** Business rules for marks: course belongs to the programme, mark limits, no duplicates. */
 
     private function checkEnrollment(Model $record, array $data): void
     {

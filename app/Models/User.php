@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
+/**
+ * Account of a student, editor or administrator. Role and security columns are guarded from mass assignment.
+ *
+ * @author abdullah
+ */
 class User extends Authenticatable
 {
     public const ADMIN = 'admin';
@@ -13,6 +18,7 @@ class User extends Authenticatable
     public const STUDENT = 'student';
 
     /** Role and security columns are deliberately not mass assignable. */
+    // Roles are assigned with forceFill() in trusted code only, never from request data.
     protected $fillable = ['name', 'email', 'password', 'student_number', 'program_id', 'study_year', 'phone'];
 
     protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
@@ -23,6 +29,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
             'must_change_password' => 'boolean',
+            // The shared secret and recovery hashes are encrypted at rest.
             'two_factor_secret' => 'encrypted',
             'two_factor_recovery_codes' => 'encrypted:array',
             'two_factor_confirmed_at' => 'datetime',

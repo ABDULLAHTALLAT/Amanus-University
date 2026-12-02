@@ -1,3 +1,4 @@
+{{-- View: partials/nav-admin. @author abdullah --}}
 @include('partials.nav-link', ['href' => route('admin.dashboard'), 'label' => 'نظرة عامة', 'active' => request()->routeIs('admin.dashboard')])
 @php($link = fn (string $key) => ['href' => route('admin.resources.index', $key), 'active' => request()->route('resource') === $key])
 @if (auth()->user()->isAdmin())

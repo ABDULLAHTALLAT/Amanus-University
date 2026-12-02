@@ -6,6 +6,11 @@ use App\Support\GradeCalculator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * A student registered in a course for one semester, with marks and attendance.
+ *
+ * @author abdullah
+ */
 class Enrollment extends Model
 {
     protected $fillable = ['user_id', 'course_id', 'academic_year', 'semester', 'practical_mark', 'theory_mark', 'attendance_percent', 'is_published'];

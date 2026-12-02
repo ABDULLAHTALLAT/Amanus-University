@@ -1,3 +1,4 @@
+{{-- View: admin/resources/field. @author abdullah --}}
 @php
     $type = $field['type'];
     $current = $type === 'multiselect'

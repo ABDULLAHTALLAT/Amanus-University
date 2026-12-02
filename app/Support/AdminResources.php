@@ -14,8 +14,9 @@ use App\Models\User;
 use Illuminate\Validation\Rule;
 
 /**
- * Declarative description of each manageable table. One controller and two
- * views serve all of them. Resources marked admin_only are hidden from editors.
+ * Declarative description of each table the generic admin screens manage.
+ *
+ * @author abdullah
  */
 final class AdminResources
 {

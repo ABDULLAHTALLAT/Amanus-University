@@ -1,3 +1,4 @@
+{{-- View: admin/resources/index. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', $config['title'])
 @section('content')

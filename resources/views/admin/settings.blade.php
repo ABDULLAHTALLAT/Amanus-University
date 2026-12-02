@@ -1,3 +1,4 @@
+{{-- View: admin/settings. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'إعدادات الموقع والتصميم')
 @section('content')

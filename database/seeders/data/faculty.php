@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Seed data: faculty.
+ *
+ * @author abdullah
+ */
 // [name, qualification, program slugs]
 return [
     ['د. محمود عبد الرزاق', 'دكتوراه في تمريض الحالات الحرجة', ['college-anesthesia', 'college-nursing', 'institute-anesthesia']],

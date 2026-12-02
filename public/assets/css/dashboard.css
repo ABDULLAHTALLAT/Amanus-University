@@ -1,3 +1,8 @@
+/**
+ * Student portal and administration screens.
+ *
+ * @author abdullah
+ */
 h1,h2,h3{margin-top:0}
 input,select,textarea{font:inherit;color:var(--ink);width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:calc(var(--radius) * .6);background:#fff}
 input[type=checkbox]{width:auto}

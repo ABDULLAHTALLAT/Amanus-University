@@ -6,8 +6,14 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Adds CSP and other hardening headers to every response.
+ *
+ * @author abdullah
+ */
 class SecurityHeaders
 {
+    /** Scripts may only come from this origin, so there is no inline JavaScript anywhere. */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);

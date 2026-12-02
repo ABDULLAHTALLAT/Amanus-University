@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Audit trail entry: who did what, from which address.
+ *
+ * @author abdullah
+ */
 class ActivityLog extends Model
 {
     use MassPrunable;

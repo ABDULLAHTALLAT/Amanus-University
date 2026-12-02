@@ -12,6 +12,11 @@ use App\Support\Blocks\BlockSanitizer;
 use Illuminate\Database\Seeder;
 
 /** Safe to run repeatedly: existing records are never overwritten. */
+/**
+ * Loads university content. Safe to run repeatedly: existing records are never overwritten.
+ *
+ * @author abdullah
+ */
 class ContentSeeder extends Seeder
 {
     public function run(): void
@@ -24,11 +29,14 @@ class ContentSeeder extends Seeder
         $this->documents();
     }
 
+    /** Programmes and their courses. */
+
     private function programs(): void
     {
         $body = '<h3>نظام الدراسة</h3><ul><li>فصلان في كل عام، ومدة الفصل 14 أسبوعاً منها أسبوعان للامتحان العملي.</li><li>يلي كل فصل امتحان نظري نهائي.</li><li>الحد الأدنى للحضور 70% وحد النجاح 60%.</li><li>توزيع العلامة: 40 للعملي و60 للنظري.</li></ul>';
 
         foreach (require __DIR__.'/data/programs.php' as $index => $data) {
+            // firstOrCreate keeps edits made in the dashboard when the seeder runs again.
             $program = Program::query()->firstOrCreate(
                 ['slug' => $data['slug']],
                 collect($data)->except(['slug', 'courses'])->all() + ['body' => $body, 'sort_order' => $index + 1],
@@ -46,6 +54,8 @@ class ContentSeeder extends Seeder
             }
         }
     }
+
+    /** Staff members linked to their programmes. */
 
     private function faculty(): void
     {
@@ -81,6 +91,8 @@ class ContentSeeder extends Seeder
             $page->forceFill(['is_home' => $data['is_home'], 'draft_blocks' => $blocks, 'published_blocks' => $blocks, 'published_at' => now()])->save();
         }
     }
+
+    /** Default navigation tree. */
 
     private function menu(): void
     {

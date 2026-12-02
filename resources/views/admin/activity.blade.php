@@ -1,3 +1,4 @@
+{{-- View: admin/activity. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'سجل النشاط')
 @section('content')

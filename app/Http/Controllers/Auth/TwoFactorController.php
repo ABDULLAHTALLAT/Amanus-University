@@ -12,12 +12,19 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Two-factor setup, challenge and recovery codes.
+ *
+ * @author abdullah
+ */
 class TwoFactorController extends Controller
 {
     public function challenge(Request $request): View|RedirectResponse
     {
         return $request->user()->hasTwoFactor() ? view('auth.two-factor') : redirect()->route('dashboard');
     }
+
+    /** Accepts an authenticator code or a one-time recovery code. */
 
     public function verify(Request $request): RedirectResponse
     {
@@ -26,6 +33,7 @@ class TwoFactorController extends Controller
         abort_unless($user->hasTwoFactor(), 403);
         $code = trim((string) $request->input('code'));
 
+        // Remember the accepted time step so the same code cannot be used twice.
         $step = Totp::verify($user->two_factor_secret, $code, $user->two_factor_last_step);
         if ($step !== null) {
             $user->forceFill(['two_factor_last_step' => $step])->save();
@@ -50,6 +58,8 @@ class TwoFactorController extends Controller
         return redirect()->route('account')->with('status', 'أضف المفتاح إلى تطبيق المصادقة ثم أدخل الرمز للتأكيد.');
     }
 
+    /** Activates two-factor after the user proves the app works, then issues recovery codes. */
+
     public function confirm(Request $request): RedirectResponse
     {
         $request->validate(['code' => ['required', 'digits:6']]);
@@ -60,6 +70,7 @@ class TwoFactorController extends Controller
             throw ValidationException::withMessages(['code' => 'الرمز غير صحيح.']);
         }
 
+        // Eight single-use recovery codes; only their hashes are stored.
         $codes = array_map(fn () => Str::lower(Str::random(5).'-'.Str::random(5)), range(1, 8));
         $user->forceFill([
             'two_factor_recovery_codes' => array_map(Hash::make(...), $codes),

@@ -9,8 +9,14 @@ use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Public website pages.
+ *
+ * @author abdullah
+ */
 class SiteController extends Controller
 {
+    /** Renders the published home page. */
     public function home(): View
     {
         $page = Page::query()->where('is_home', true)->whereNotNull('published_at')->firstOrFail();
@@ -55,6 +61,8 @@ class SiteController extends Controller
     {
         return view('site.post', ['post' => Post::query()->published()->where('slug', $slug)->firstOrFail()]);
     }
+
+    /** Lists plans, schedules or calendar files. */
 
     public function documents(string $type): View
     {

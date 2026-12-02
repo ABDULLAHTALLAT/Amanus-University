@@ -10,6 +10,11 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /** Fictional student for local trials only. */
+/**
+ * Fictional student for local trials only.
+ *
+ * @author abdullah
+ */
 class DemoStudentSeeder extends Seeder
 {
     public function run(): void

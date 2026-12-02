@@ -1,3 +1,8 @@
+/**
+ * Visual page builder: sections > columns > widgets with a live server-rendered preview.
+ *
+ * @author abdullah
+ */
 /* Visual page builder: sections > columns > widgets, with a live server-rendered preview. */
 (() => {
   const config = JSON.parse(document.getElementById('builder-config').textContent);

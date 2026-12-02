@@ -1,3 +1,4 @@
+{{-- View: account. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'حسابي والحماية')
 @section('content')

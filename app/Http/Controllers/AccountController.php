@@ -9,6 +9,11 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
+/**
+ * Own account page: password change and two-factor status.
+ *
+ * @author abdullah
+ */
 class AccountController extends Controller
 {
     public function show(Request $request): View
@@ -22,6 +27,8 @@ class AccountController extends Controller
             'otpUri' => $pending ? Totp::uri($user->two_factor_secret, $user->email, $this->issuer()) : null,
         ]);
     }
+
+    /** Changes the password and renews the session. */
 
     public function updatePassword(Request $request): RedirectResponse
     {

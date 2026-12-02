@@ -12,6 +12,11 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Administration overview figures.
+ *
+ * @author abdullah
+ */
 class DashboardController extends Controller
 {
     public function __invoke(Request $request): View

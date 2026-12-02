@@ -1,3 +1,4 @@
+{{-- View: admin/resources/form. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', ($record ? 'تعديل ' : 'إضافة ').$config['singular'])
 @section('content')

@@ -6,17 +6,21 @@ use App\Support\SafeUrl;
 use Closure;
 
 /**
- * Rebuilds a page tree from untrusted JSON. Only registered widgets and fields
- * survive, and every value is coerced to the type declared in the registry.
+ * Rebuilds a page tree from untrusted input, keeping only known widgets and typed values.
+ *
+ * @author abdullah
  */
 final class BlockSanitizer
 {
+    // Hard limits keep a single page from growing without bound.
     private const MAX_SECTIONS = 60;
     private const MAX_COLUMNS = 4;
     private const MAX_WIDGETS_PER_COLUMN = 40;
 
     /** @param Closure(string): string $richText */
     public function __construct(private readonly Closure $richText) {}
+
+    /** Entry point: returns a clean list of sections. */
 
     public function sanitize(mixed $sections): array
     {
@@ -34,6 +38,7 @@ final class BlockSanitizer
             foreach (array_slice(array_values($section['columns']), 0, self::MAX_COLUMNS) as $column) {
                 $items = [];
                 foreach (array_slice(array_values(is_array($column) ? $column : []), 0, self::MAX_WIDGETS_PER_COLUMN) as $widget) {
+                    // Unknown widget types are dropped, so only registered templates can ever render.
                     $type = is_array($widget) ? ($widget['type'] ?? null) : null;
                     if (! is_string($type) || ! isset($widgets[$type])) {
                         continue;
@@ -56,6 +61,8 @@ final class BlockSanitizer
         return $clean;
     }
 
+    /** Keeps only fields declared in the registry. */
+
     private function fields(array $definitions, mixed $input): array
     {
         $input = is_array($input) ? $input : [];
@@ -68,6 +75,8 @@ final class BlockSanitizer
 
         return $output;
     }
+
+    /** Coerces one value to its declared type. */
 
     private function value(string $type, mixed $value, mixed $default, array $options): mixed
     {

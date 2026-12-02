@@ -5,6 +5,11 @@ namespace Tests\Unit;
 use App\Support\GradeCalculator;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * GradeCalculatorTest.
+ *
+ * @author abdullah
+ */
 class GradeCalculatorTest extends TestCase
 {
     public function test_practical_and_theory_are_added(): void

@@ -14,6 +14,11 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Visual builder endpoints: preview, draft, publish and restore.
+ *
+ * @author abdullah
+ */
 class BuilderController extends Controller
 {
     private const KEPT_REVISIONS = 20;
@@ -63,18 +68,23 @@ class BuilderController extends Controller
         return response()->json(['message' => 'تم حفظ المسودة']);
     }
 
+    /** Copies the draft to the live page and stores a revision. */
+
     public function publish(Request $request, Page $page): JsonResponse
     {
         $blocks = $this->input($request);
         $page->forceFill(['draft_blocks' => $blocks, 'published_blocks' => $blocks, 'published_at' => now()])->save();
 
         PageRevision::query()->create(['page_id' => $page->id, 'user_id' => $request->user()->id, 'blocks' => $blocks]);
+        // Keep only the newest revisions to bound storage.
         $keep = $page->revisions()->limit(self::KEPT_REVISIONS)->pluck('id');
         PageRevision::query()->where('page_id', $page->id)->whereNotIn('id', $keep)->delete();
         Audit::log('pages.published', $page->slug);
 
         return response()->json(['message' => 'تم النشر']);
     }
+
+    /** Brings an old revision back as a draft; it is not live until published. */
 
     public function restore(Page $page, PageRevision $revision): RedirectResponse
     {
@@ -83,6 +93,8 @@ class BuilderController extends Controller
 
         return redirect()->route('admin.builder.edit', $page)->with('status', 'تمت استعادة النسخة كمسودة. اضغط نشر لاعتمادها.');
     }
+
+    /** Reads the raw JSON body so trimming middleware cannot alter content. */
 
     private function input(Request $request): array
     {

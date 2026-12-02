@@ -6,6 +6,11 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Forces replacing a temporary password before anything else.
+ *
+ * @author abdullah
+ */
 class EnsurePasswordIsChanged
 {
     public function handle(Request $request, Closure $next): Response

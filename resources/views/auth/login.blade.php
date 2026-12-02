@@ -1,3 +1,4 @@
+{{-- View: auth/login. @author abdullah --}}
 @extends('layouts.auth')
 @section('title', 'تسجيل الدخول')
 @section('content')

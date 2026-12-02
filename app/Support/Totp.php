@@ -2,7 +2,11 @@
 
 namespace App\Support;
 
-/** Time-based one-time passwords (RFC 6238, SHA-1, 6 digits, 30 seconds). */
+/**
+ * Time-based one-time passwords for two-factor authentication.
+ *
+ * @author abdullah
+ */
 final class Totp
 {
     private const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -18,9 +22,12 @@ final class Totp
         return $secret;
     }
 
+    /** Computes the code of one time step (RFC 4226 truncation). */
+
     public static function code(string $secret, int $step, int $digits = 6): string
     {
         $hash = hash_hmac('sha1', pack('J', $step), self::decode($secret), true);
+        // Dynamic truncation: the low 4 bits of the last byte choose where to read 4 bytes.
         $offset = ord($hash[19]) & 0x0F;
         $value = unpack('N', substr($hash, $offset, 4))[1] & 0x7FFFFFFF;
 
@@ -36,6 +43,7 @@ final class Totp
         if (! preg_match('/^\d{6}$/', $input)) {
             return null;
         }
+        // Accept the previous, current and next step to tolerate small clock drift.
         $current = intdiv($time ?? time(), self::PERIOD);
         for ($step = $current - 1; $step <= $current + 1; $step++) {
             if (($lastStep === null || $step > $lastStep) && hash_equals(self::code($secret, $step), $input)) {

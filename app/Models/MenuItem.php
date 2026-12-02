@@ -5,6 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * An entry of the public navigation menu (optionally nested one level).
+ *
+ * @author abdullah
+ */
 class MenuItem extends Model
 {
     public $timestamps = false;

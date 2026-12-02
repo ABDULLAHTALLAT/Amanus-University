@@ -1,3 +1,4 @@
+{{-- View: admin/builder/edit. @author abdullah --}}
 @extends('layouts.base')
 @section('title', 'محرر: '.$page->title)
 @section('body-class', 'builder')

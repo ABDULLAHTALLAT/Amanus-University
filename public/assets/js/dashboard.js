@@ -1,3 +1,8 @@
+/**
+ * Dashboard helpers: confirmations, copy to clipboard and printing.
+ *
+ * @author abdullah
+ */
 (() => {
   document.querySelectorAll('[data-toggle]').forEach((button) => {
     button.addEventListener('click', () => document.querySelector(button.dataset.toggle).classList.toggle('is-open'));

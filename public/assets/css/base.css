@@ -1,3 +1,8 @@
+/**
+ * Shared design tokens and base components used by every screen.
+ *
+ * @author abdullah
+ */
 :root{--ink:#10302a;--primary:#0e6f62;--accent:#e3a92b;--leaf:#76893a;--surface:#f3f6f2;--paper:#fff;--line:#d9e2da;--muted:#5b6d66;--radius:14px;--font-display:'Alexandria';--font-body:'IBM Plex Sans Arabic'}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}

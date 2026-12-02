@@ -1,3 +1,4 @@
+{{-- View: partials/pagination. @author abdullah --}}
 @if ($paginator->hasPages())
     <nav class="pager" aria-label="الصفحات">
         @if ($paginator->onFirstPage())<span>السابق</span>@else<a href="{{ $paginator->previousPageUrl() }}" rel="prev">السابق</a>@endif

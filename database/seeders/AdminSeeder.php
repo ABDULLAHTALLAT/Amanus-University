@@ -7,6 +7,11 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /** There is no default password: it comes from the environment or is generated once. */
+/**
+ * Creates the first administrator; there is no default password.
+ *
+ * @author abdullah
+ */
 class AdminSeeder extends Seeder
 {
     public function run(): void

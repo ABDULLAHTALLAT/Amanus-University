@@ -1,3 +1,4 @@
+{{-- View: auth/two-factor. @author abdullah --}}
 @extends('layouts.auth')
 @section('title', 'التحقق بخطوتين')
 @section('content')

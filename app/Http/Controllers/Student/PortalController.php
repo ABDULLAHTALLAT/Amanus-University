@@ -10,9 +10,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
-/** Every query starts from the signed-in user, so no record id comes from the URL. */
+/**
+ * Student portal. Every query starts from the signed-in user.
+ *
+ * @author abdullah
+ */
 class PortalController extends Controller
 {
+    /** Overview of the signed-in student. */
     public function dashboard(Request $request): View
     {
         $student = $request->user()->load('program');
@@ -29,6 +34,7 @@ class PortalController extends Controller
 
     private function grades(Request $request): Collection
     {
+        // Unpublished marks are never exposed to the student.
         return $request->user()->enrollments()->where('is_published', true)->with('course')
             ->orderByDesc('academic_year')->orderBy('semester')->get();
     }
@@ -70,6 +76,8 @@ class PortalController extends Controller
                 ->orderBy('type')->orderBy('semester')->get(),
         ]);
     }
+
+    /** Average, counts and earned credit hours. */
 
     private function summary(Collection $grades): array
     {

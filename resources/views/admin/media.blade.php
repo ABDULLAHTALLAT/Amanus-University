@@ -1,3 +1,4 @@
+{{-- View: admin/media. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'مكتبة الوسائط')
 @section('content')

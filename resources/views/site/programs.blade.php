@@ -1,3 +1,4 @@
+{{-- View: site/programs. @author abdullah --}}
 @extends('layouts.site')
 @section('title', 'الأفرع الدراسية | '.$settings->get('site_name'))
 @section('content')

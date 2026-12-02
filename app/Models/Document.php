@@ -5,6 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * A downloadable study plan, schedule or calendar file.
+ *
+ * @author abdullah
+ */
 class Document extends Model
 {
     public const TYPES = ['plan' => 'خطة درسية', 'schedule' => 'جدول دراسي', 'calendar' => 'تقويم جامعي'];

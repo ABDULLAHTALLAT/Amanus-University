@@ -1,3 +1,4 @@
+{{-- View: portal/dashboard. @author abdullah --}}
 @extends('layouts.dashboard')
 @section('title', 'أهلاً، '.$student->name)
 @section('content')

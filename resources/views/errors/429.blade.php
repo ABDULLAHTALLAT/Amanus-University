@@ -1,3 +1,4 @@
+{{-- View: errors/429. @author abdullah --}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>429</title><link rel="stylesheet" href="/assets/css/base.css"></head>

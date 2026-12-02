@@ -1,5 +1,10 @@
 <?php
 
+/*
+ * Route definitions: web.
+ *
+ * @author abdullah
+ */
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
@@ -21,7 +26,7 @@ Route::controller(SiteController::class)->group(function () {
     Route::get('/calendar', 'documents')->defaults('type', 'calendar')->name('calendar');
 });
 
-// Authentication. Accounts are created by the administration only.
+// Authentication. Accounts are created by the administration only (no public sign-up).
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');

@@ -5,7 +5,11 @@ namespace App\Support;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
-/** Allow-list HTML cleaning for every piece of editor-authored markup. */
+/**
+ * Allow-list HTML cleaning for editor-authored markup.
+ *
+ * @author abdullah
+ */
 final class RichText
 {
     private static ?HtmlSanitizer $sanitizer = null;

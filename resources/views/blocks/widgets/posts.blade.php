@@ -1,3 +1,4 @@
+{{-- View: blocks/widgets/posts. @author abdullah --}}
 <div class="section-head">
     <h2 class="section-title">{{ $p['title'] }}</h2>
     <a href="{{ route('news') }}">كافة المنشورات</a>

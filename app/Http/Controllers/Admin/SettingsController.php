@@ -12,6 +12,11 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+/**
+ * Site identity, design and contact settings.
+ *
+ * @author abdullah
+ */
 class SettingsController extends Controller
 {
     public function edit(): View

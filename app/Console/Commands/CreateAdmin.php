@@ -7,6 +7,11 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * Console command to create an administrator or recover access.
+ *
+ * @author abdullah
+ */
 class CreateAdmin extends Command
 {
     protected $signature = 'amanus:admin {email}';
