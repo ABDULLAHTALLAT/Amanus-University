@@ -3,10 +3,9 @@
 namespace App\Support\Blocks;
 
 /**
- * Single source of truth for the page builder. The editor inspector, the
- * server-side validator and the renderer are all driven by these definitions.
+ * Definition of every builder widget and its editable fields.
  *
- * Field format: [type, label, default, options|[min, max]]
+ * @author abdullah
  */
 final class WidgetRegistry
 {
@@ -15,15 +14,18 @@ final class WidgetRegistry
     public static function widgets(): array
     {
         return [
+            // Landing banner: headline, two buttons, an arched photo and a floating badge.
             'hero' => ['label' => 'واجهة رئيسية', 'icon' => '◆', 'fields' => [
+                'chip' => ['text', 'الشارة الصغيرة', 'جامعة الأمانوس'],
                 'title' => ['text', 'العنوان', 'عنوان رئيسي'],
                 'subtitle' => ['textarea', 'النص التعريفي', ''],
                 'primary_label' => ['text', 'نص الزر الأول', ''],
                 'primary_url' => ['url', 'رابط الزر الأول', ''],
                 'secondary_label' => ['text', 'نص الزر الثاني', ''],
                 'secondary_url' => ['url', 'رابط الزر الثاني', ''],
-                'image' => ['image', 'صورة الخلفية', ''],
-                'show_programs' => ['select', 'لوحة الأفرع الدراسية', 'yes', ['yes' => 'إظهار', 'no' => 'إخفاء']],
+                'image' => ['image', 'الصورة', ''],
+                'badge_number' => ['text', 'رقم الشارة', ''],
+                'badge_label' => ['text', 'وصف الشارة', ''],
             ]],
             'heading' => ['label' => 'عنوان', 'icon' => 'H', 'fields' => [
                 'text' => ['text', 'النص', 'عنوان جديد'],
@@ -49,6 +51,44 @@ final class WidgetRegistry
                 'url' => ['url', 'الرابط', '#'],
                 'style' => ['select', 'الشكل', 'solid', ['solid' => 'ممتلئ', 'outline' => 'مفرغ', 'accent' => 'ذهبي']],
                 'align' => ['select', 'المحاذاة', 'start', self::ALIGN],
+            ]],
+            // About block: photo, intro text and a mission / vision switcher.
+            'about' => ['label' => 'نبذة وتبويبات', 'icon' => 'ℹ', 'fields' => [
+                'title' => ['text', 'العنوان', 'عن الجامعة'],
+                'text' => ['textarea', 'النص', ''],
+                'mission' => ['textarea', 'الرسالة', ''],
+                'vision' => ['textarea', 'الرؤية', ''],
+                'image' => ['image', 'الصورة', ''],
+                'badge_number' => ['text', 'رقم الشارة', ''],
+                'badge_label' => ['text', 'وصف الشارة', ''],
+                'button_label' => ['text', 'نص الزر', ''],
+                'button_url' => ['url', 'رابط الزر', ''],
+            ]],
+            // Three columns: colleges, institutes (from the database) and a free list of services.
+            'academics' => ['label' => 'الأكاديميات والخدمات', 'icon' => '🎓', 'fields' => [
+                'title' => ['text', 'العنوان', 'الدراسة في الجامعة'],
+                'subtitle' => ['textarea', 'نص تعريفي', ''],
+                'services_title' => ['text', 'عنوان العمود الثالث', 'الخدمات الطلابية'],
+                'services' => ['lines', 'سطر لكل رابط: العنوان | الرابط', "الخطط الدرسية | /plans"],
+            ]],
+            // Large photo tiles with a caption.
+            'tiles' => ['label' => 'بطاقات صور', 'icon' => '▥', 'fields' => [
+                'title' => ['text', 'العنوان', ''],
+                'subtitle' => ['text', 'نص فرعي', ''],
+                'items' => ['lines', 'سطر لكل بطاقة: العنوان | الوصف | رابط الصورة | الرابط', ''],
+            ]],
+            // Teaching staff pulled from the database.
+            'faculty' => ['label' => 'الكادر التدريسي', 'icon' => '☺', 'fields' => [
+                'title' => ['text', 'العنوان', 'الكادر التدريسي'],
+                'count' => ['number', 'العدد', 8, [1, 24]],
+            ]],
+            // Call-to-action band.
+            'cta' => ['label' => 'دعوة للتواصل', 'icon' => '✉', 'fields' => [
+                'title' => ['text', 'العنوان', 'تواصل معنا'],
+                'text' => ['textarea', 'النص', ''],
+                'button_label' => ['text', 'نص الزر', ''],
+                'button_url' => ['url', 'رابط الزر', ''],
+                'image' => ['image', 'صورة الخلفية', ''],
             ]],
             'quick_links' => ['label' => 'روابط سريعة', 'icon' => '⇢', 'fields' => [
                 'items' => ['lines', 'سطر لكل رابط: العنوان | الوصف | الرابط', "التقويم الجامعي | مواعيد العام الدراسي | /calendar"],
@@ -83,6 +123,17 @@ final class WidgetRegistry
                 'height' => ['number', 'الارتفاع', 40, [4, 300]],
             ]],
         ];
+    }
+
+    /**
+     * Default values of one widget. Pages saved before a field existed are
+     * completed with these at render time, so a new field never breaks them.
+     *
+     * @return array<string, mixed>
+     */
+    public static function defaults(string $type): array
+    {
+        return array_map(fn (array $field) => $field[2], self::widgets()[$type]['fields'] ?? []);
     }
 
     public static function sectionFields(): array
