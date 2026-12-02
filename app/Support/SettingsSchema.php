@@ -2,7 +2,11 @@
 
 namespace App\Support;
 
-/** Every site-wide option an administrator can change. */
+/**
+ * Every site-wide option an administrator can change.
+ *
+ * @author abdullah
+ */
 final class SettingsSchema
 {
     public const FONTS = ['Alexandria', 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', 'Almarai'];
@@ -10,25 +14,24 @@ final class SettingsSchema
     /** @return array<string, array{label: string, fields: array<string, array>}> */
     public static function groups(): array
     {
-        $logo = 'https://amanusuniversity.com/wp-content/themes/AmanusUniversity/Source/images/';
         $fonts = array_combine(self::FONTS, self::FONTS);
 
         return [
             'identity' => ['label' => 'هوية الجامعة', 'fields' => [
                 'site_name' => ['text', 'اسم الجامعة', 'جامعة الأمانوس'],
                 'slogan' => ['text', 'الشعار اللفظي', 'معاً نحو التميز والنجاح'],
-                'logo' => ['image', 'الشعار (خلفية فاتحة)', $logo.'New%20Logo%20-%20Dark%20-%20PNG.png'],
-                'logo_light' => ['image', 'الشعار (خلفية داكنة)', $logo.'New%20Logo%20-%20Light%20-%20PNG.png'],
+                'logo' => ['image', 'الشعار (خلفية فاتحة)', '/assets/img/logo.png'],
+                'logo_light' => ['image', 'الشعار (خلفية داكنة)', '/assets/img/logo.png'],
                 'footer_text' => ['text', 'نص الحقوق', 'حقوق الملكية © جامعة الأمانوس 2023'],
                 'announcement' => ['text', 'شريط إعلان أعلى الموقع (فارغ = مخفي)', ''],
                 'announcement_url' => ['url', 'رابط الإعلان', ''],
             ]],
             'design' => ['label' => 'الألوان والخطوط', 'fields' => [
-                'color_ink' => ['color', 'اللون الداكن', '#10302a'],
-                'color_primary' => ['color', 'اللون الأساسي', '#0e6f62'],
-                'color_accent' => ['color', 'لون التمييز', '#e3a92b'],
-                'color_leaf' => ['color', 'اللون المساند', '#76893a'],
-                'color_surface' => ['color', 'لون الخلفية', '#f3f6f2'],
+                'color_ink' => ['color', 'اللون الداكن', '#14263d'],
+                'color_primary' => ['color', 'اللون الأساسي', '#264264'],
+                'color_accent' => ['color', 'لون التمييز', '#c8b49a'],
+                'color_leaf' => ['color', 'اللون المساند', '#4f6d8f'],
+                'color_surface' => ['color', 'لون الخلفية', '#f6f4f0'],
                 'font_display' => ['select', 'خط العناوين', 'Alexandria', $fonts],
                 'font_body' => ['select', 'خط النصوص', 'IBM Plex Sans Arabic', $fonts],
                 'radius' => ['number', 'استدارة العناصر', 14, [0, 32]],
