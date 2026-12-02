@@ -260,7 +260,7 @@
   }
 
   function colorControl(label, value, set) {
-    const input = el('input', { type: 'color', value: value || '#10302a' });
+    const input = el('input', { type: 'color', value: value || '#0b0e12' });
     const state = el('small', { textContent: value || 'الافتراضي' });
     input.oninput = () => { state.textContent = input.value; set(input.value); };
     const reset = button('إلغاء اللون', () => { state.textContent = 'الافتراضي'; set(''); });
