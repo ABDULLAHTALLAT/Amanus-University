@@ -96,3 +96,9 @@ php artisan serve
 - صور الصفحات روابط مباشرة من موقع الجامعة الأصلي ولا تُحمَّل داخل المشروع؛ إن توقف الموقع الأصلي ارفع نسخاً إلى مكتبة الوسائط وبدّل الروابط.
 - الشعار نسخة شفافة محفوظة في `public/assets/img/logo.png`.
 - راجع المقررات وأسماء الكادر مع الجامعة قبل الإطلاق.
+
+## Design, fonts and languages
+
+- Palette: black (dominant), the crest's petrol blue and sand. Colours and the two font pairs are editable in **Settings > Colours and fonts** (`app/Support/FontCatalog.php`).
+- Moving announcement strip under the header: **Settings > Ticker**; the latest news are added automatically.
+- Arabic (default) and English: the switch is in the header. Public content has `*_en` columns (run `php artisan migrate` then `php artisan db:seed --class=ContentSeeder` to fill the English text); builder widgets get an "(English)" twin for every text field. The dashboards stay Arabic.
