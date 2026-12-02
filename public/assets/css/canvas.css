@@ -1,4 +1,8 @@
-.pulse{animation:none}
+/**
+ * Editing overlays shown inside the builder preview frame.
+ *
+ * @author abdullah
+ */
 [data-section]{outline:1px dashed transparent;outline-offset:-1px;min-height:48px}
 [data-section]:hover{outline-color:#7aa99c}
 [data-column]{min-height:48px;align-self:stretch}
