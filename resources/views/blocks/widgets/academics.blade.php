@@ -10,7 +10,7 @@
         @if ($p['subtitle'])<p>{{ $p['subtitle'] }}</p>@endif
     </div>
     <div class="academics__cols">
-        @foreach (['college' => 'الكليات (4 سنوات)', 'institute' => 'المعاهد (سنتان)'] as $type => $heading)
+        @foreach (['college' => __('الكليات (4 سنوات)'), 'institute' => __('المعاهد (سنتان)')] as $type => $heading)
             <section class="acad">
                 <h3>{{ $heading }}</h3>
                 <ul>

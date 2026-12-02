@@ -1,10 +1,10 @@
 {{-- View: site/programs. @author abdullah --}}
 @extends('layouts.site')
-@section('title', 'الأفرع الدراسية | '.$settings->get('site_name'))
+@section('title', __('الأفرع الدراسية').' | '.$settings->t('site_name'))
 @section('content')
-    <div class="page-head"><div class="wrap"><h1>الأفرع الدراسية</h1></div></div>
+    <div class="page-head"><div class="wrap"><h1>{{ __('الأفرع الدراسية') }}</h1></div></div>
     <div class="wrap section">
-        @foreach (['college' => 'الكليات', 'institute' => 'المعاهد'] as $type => $label)
+        @foreach (['college' => __('الكليات'), 'institute' => __('المعاهد')] as $type => $label)
             <h2 class="section-title">{{ $label }}</h2>
             <div class="programs">
                 @foreach ($programs->get($type, []) as $program)
