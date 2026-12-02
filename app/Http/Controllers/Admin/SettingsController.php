@@ -35,6 +35,7 @@ class SettingsController extends Controller
                 'number' => ['required', 'integer', 'between:0,32'],
                 'url' => ['nullable', 'string', 'max:500', fn ($a, $v, $fail) => SafeUrl::link($v) === '' ? $fail('رابط غير مسموح.') : null],
                 'image' => ['nullable', 'string', 'max:500', fn ($a, $v, $fail) => SafeUrl::image($v) === '' ? $fail('رابط الصورة يجب أن يبدأ بـ https:// أو /') : null],
+                'textarea' => ['nullable', 'string', 'max:3000'],
                 default => ['nullable', 'string', 'max:500'],
             };
         }

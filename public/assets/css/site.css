@@ -1,5 +1,5 @@
 /*
- * Public website theme: navy and sand, taken from the university crest.
+ * Public website theme: black, petrol blue and sand, taken from the university crest.
  * Colours and fonts are CSS variables set from the dashboard (see base.css).
  *
  * @author abdullah
@@ -21,7 +21,25 @@
 .skip:focus{inset-inline-start:16px;top:16px;background:#fff;padding:8px;z-index:50}
 
 /* ---------- 2. Header ---------- */
-.announce{display:block;background:var(--accent);color:var(--ink);text-align:center;padding:6px 16px;font-weight:600}
+.ticker{display:flex;align-items:stretch;background:var(--ink);color:#fff;border-bottom:1px solid rgba(196,180,152,.35);overflow:hidden;font-size:.95rem}
+.ticker__label{flex:none;display:flex;align-items:center;padding:8px 20px;background:var(--accent);color:var(--ink);font-weight:700;position:relative;z-index:1}
+.ticker__label::after{content:"";position:absolute;inset-block:0;inset-inline-end:-12px;width:24px;background:var(--accent);transform:skewX(-18deg);z-index:-1}
+.ticker__view{flex:1;overflow:hidden;display:flex;align-items:center;padding-inline-start:24px;
+  mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.ticker__track{display:flex;flex:none;width:max-content;animation:ticker-run 45s linear infinite}
+.ticker:hover .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
+.ticker__track ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.ticker__track li{white-space:nowrap;padding:8px 0}
+.ticker__track li::after{content:"\25C6";color:var(--accent);margin-inline:28px;font-size:.6rem;vertical-align:middle}
+.ticker__track a{color:#fff;text-decoration:none}
+.ticker__track a:hover{color:var(--accent);text-decoration:underline}
+/* Two identical lists sit side by side; sliding by half the track gives a seamless loop. */
+@keyframes ticker-run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir=ltr] .ticker__track{animation-name:ticker-run-ltr}
+@keyframes ticker-run-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker__view{overflow-x:auto}.ticker__track{animation:none!important}}
+.lang-switch{display:inline-flex;align-items:center;padding:2px 14px;color:var(--ink);border:1px solid var(--ink);border-radius:99px;font-weight:600;text-decoration:none}
+.lang-switch:hover{background:var(--ink);color:var(--accent)}
 .infobar{background:var(--ink);color:#c9d3df;font-size:.88rem}
 .infobar__row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:8px}
 .infobar ul{display:flex;gap:20px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
@@ -131,7 +149,7 @@
 /* ---------- 6. Programmes, tiles, staff, news ---------- */
 .programs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}
 .program{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;border-radius:var(--radius);overflow:hidden;background:var(--primary);color:#fff;text-decoration:none}
-.program--institute{background:var(--leaf);min-height:260px}
+.program--institute{background:var(--petrol);color:var(--ink);min-height:260px}
 .program img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
 .program:hover img{transform:scale(1.05)}
 .program__text{position:relative;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(12,25,42,.95) 55%)}

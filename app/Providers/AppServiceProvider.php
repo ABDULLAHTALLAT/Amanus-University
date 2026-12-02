@@ -62,6 +62,9 @@ class AppServiceProvider extends ServiceProvider
             ->whereNull('parent_id')->where('is_active', true)
             ->with('children')->orderBy('sort_order')->get()));
 
+        // Ticker under the header: the latest posts feed the moving strip.
+        View::composer('partials.ticker', fn ($view) => $view->with('tickerPosts', Post::query()->published()->limit(5)->get()));
+
         // Public footer: programme links and the latest posts.
         View::composer('partials.footer', fn ($view) => $view->with([
             'footerPrograms' => Program::query()->active()->get(),
