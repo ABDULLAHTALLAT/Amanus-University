@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,7 +13,12 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Post extends Model
 {
-    protected $fillable = ['title', 'slug', 'category', 'excerpt', 'body', 'image', 'is_published', 'published_at'];
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['title', 'category', 'excerpt', 'body'];
+
+    protected $fillable = ['title', 'slug', 'category', 'excerpt', 'body', 'image', 'is_published', 'published_at', 'title_en', 'category_en', 'excerpt_en', 'body_en'];
 
     protected function casts(): array
     {

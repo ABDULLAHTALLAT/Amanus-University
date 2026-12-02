@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,7 +13,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Course extends Model
 {
-    protected $fillable = ['program_id', 'name', 'code', 'study_year', 'semester', 'credit_hours', 'has_practical'];
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['name'];
+
+    protected $fillable = ['program_id', 'name', 'code', 'study_year', 'semester', 'credit_hours', 'has_practical', 'name_en'];
 
     protected function casts(): array
     {

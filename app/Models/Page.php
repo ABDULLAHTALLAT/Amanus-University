@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -12,7 +13,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Page extends Model
 {
-    protected $fillable = ['title', 'slug', 'meta_description'];
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['title', 'meta_description'];
+
+    protected $fillable = ['title', 'slug', 'meta_description', 'title_en', 'meta_description_en'];
 
     protected function casts(): array
     {

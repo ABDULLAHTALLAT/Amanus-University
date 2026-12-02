@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -12,9 +13,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class MenuItem extends Model
 {
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['label'];
+
     public $timestamps = false;
 
-    protected $fillable = ['parent_id', 'label', 'url', 'sort_order', 'is_active'];
+    protected $fillable = ['parent_id', 'label', 'url', 'sort_order', 'is_active', 'label_en'];
 
     protected function casts(): array
     {

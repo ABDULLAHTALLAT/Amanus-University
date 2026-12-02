@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,9 +15,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Program extends Model
 {
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['name', 'summary', 'body'];
+
     public const TYPES = ['college' => 'كلية', 'institute' => 'معهد'];
 
-    protected $fillable = ['name', 'slug', 'type', 'years', 'summary', 'body', 'image', 'sort_order', 'is_active'];
+    protected $fillable = ['name', 'slug', 'type', 'years', 'summary', 'body', 'image', 'sort_order', 'is_active', 'name_en', 'summary_en', 'body_en'];
 
     protected function casts(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -12,7 +13,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class FacultyMember extends Model
 {
-    protected $fillable = ['name', 'qualification', 'photo', 'sort_order'];
+    use Translatable;
+
+    /** Attributes with an English twin column. */
+    protected array $translatable = ['name', 'qualification'];
+
+    protected $fillable = ['name', 'qualification', 'photo', 'sort_order', 'name_en', 'qualification_en'];
 
     public function programs(): BelongsToMany
     {
