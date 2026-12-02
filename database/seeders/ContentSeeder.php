@@ -27,6 +27,7 @@ class ContentSeeder extends Seeder
         $this->pages();
         $this->menu();
         $this->documents();
+        $this->translate();
     }
 
     /** Programmes and their courses. */
@@ -132,5 +133,55 @@ class ContentSeeder extends Seeder
                 );
             }
         }
+    }
+
+    /**
+     * Fills the English columns from data/english.php. Only empty columns are written, so
+     * translations edited in the dashboard survive a re-run.
+     */
+    private function translate(): void
+    {
+        $en = require __DIR__.'/data/english.php';
+        $fill = function ($model, array $values) {
+            foreach ($values as $column => $value) {
+                if (blank($model->getRawOriginal($column))) {
+                    $model->forceFill([$column => $value]);
+                }
+            }
+            $model->save();
+        };
+
+        foreach (Program::query()->get() as $program) {
+            [$name, $summary] = $en['programs'][$program->slug] ?? [null, null];
+            $name && $fill($program, ['name_en' => $name, 'summary_en' => $summary, 'body_en' => $en['program_body']]);
+        }
+        foreach (FacultyMember::query()->get() as $member) {
+            [$name, $qualification] = $en['faculty'][$member->getRawOriginal('name')] ?? [null, null];
+            $name && $fill($member, ['name_en' => $name, 'qualification_en' => $qualification]);
+        }
+        foreach (Post::query()->get() as $post) {
+            [$title, $category, $excerpt] = $en['posts'][$post->slug] ?? [null, null, null];
+            $title && $fill($post, ['title_en' => $title, 'category_en' => $category, 'excerpt_en' => $excerpt, 'body_en' => '<p>'.e($excerpt).'</p>']);
+        }
+        foreach (MenuItem::query()->get() as $item) {
+            $label = $en['menu'][$item->getRawOriginal('label')] ?? null;
+            $label && $fill($item, ['label_en' => $label]);
+        }
+        // Programme links in the menu reuse the programme's own English name.
+        foreach (MenuItem::query()->whereNotNull('parent_id')->get() as $item) {
+            $program = Program::query()->where('slug', basename($item->getRawOriginal('url')))->first();
+            $program?->getRawOriginal('name_en') && $fill($item, ['label_en' => $program->getRawOriginal('name_en')]);
+        }
+        foreach (Document::query()->with('program')->get() as $document) {
+            if ($document->program) {
+                $fill($document, ['title_en' => 'Study Plan – '.$document->program->getRawOriginal('name_en')]);
+
+                continue;
+            }
+            // "الجدول الدراسي – الفصل الأول" becomes "Class Schedule – First Semester".
+            $fill($document, ['title_en' => strtr($document->getRawOriginal('title'), $en['documents'])]);
+        }
+        Page::query()->where('slug', 'home')->first()?->forceFill(['title_en' => 'Home'])->save();
+        Page::query()->where('slug', 'about')->first()?->forceFill(['title_en' => 'About the university'])->save();
     }
 }

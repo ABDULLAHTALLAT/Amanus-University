@@ -7,7 +7,27 @@
  */
 // The home page and "about" page are ordinary builder pages, fully editable from the dashboard.
 $media = 'https://amanusuniversity.com/wp-content/uploads/';
-$w = fn (string $type, array $props) => ['type' => $type, 'props' => $props];
+// English twins: every Arabic text below that appears in english.php's "pages" dictionary gets a
+// matching "<prop>_en" value. List props ("a | b | c") are translated cell by cell.
+$dictionary = (require __DIR__.'/english.php')['pages'];
+$translate = function (string $text) use ($dictionary): string {
+    if (isset($dictionary[$text])) {
+        return $dictionary[$text];
+    }
+    $lines = array_map(fn (string $line) => implode(' | ', array_map(fn (string $cell) => $dictionary[trim($cell)] ?? trim($cell), explode('|', $line))), preg_split('/\R/u', $text));
+
+    return implode("\n", $lines);
+};
+$w = function (string $type, array $props) use ($translate, $dictionary) {
+    foreach ($props as $name => $value) {
+        $isText = is_string($value) && (isset($dictionary[$value]) || str_contains($value, '|') || str_contains($value, "\n"));
+        if ($isText && ($english = $translate($value)) !== $value) {
+            $props[$name.'_en'] = $english;
+        }
+    }
+
+    return ['type' => $type, 'props' => $props];
+};
 $s = fn (array $columns, array $settings = []) => ['settings' => $settings, 'columns' => $columns];
 
 $about = '<p>أنشئت جامعة الأمانوس عام 2023 في مدينة عفرين، وهي جامعة مرخّصة تعمل بالتعاون مع جامعة ميديبول أنقرة في تركيا لتبادل الخبرات والأكاديميين واعتماد الشهادات بعد اجتياز امتحان الكوريكيلوم واللغة التركية، مع إمكانية متابعة الدراسة في ميديبول.</p>'
@@ -28,7 +48,7 @@ return [
                 'secondary_label' => 'بوابة الطالب', 'secondary_url' => '/login',
                 'image' => $media.'2024/12/s1.jpg',
                 'badge_number' => '2023', 'badge_label' => 'سنة التأسيس',
-            ])]], ['padding' => 0, 'width' => 'full', 'background' => '#14263d']),
+            ])]], ['padding' => 0, 'width' => 'full', 'background' => '#0b0e12']),
             $s([[$w('quick_links', ['items' => "التقويم الجامعي | مواعيد الفصلين والامتحانات | /calendar\nالجداول الدراسية | برنامج المحاضرات لكل فصل | /schedules\nالخطط الدرسية | مقررات كل كلية ومعهد | /plans\nأخبار الجامعة | إعلانات ومفاضلة ومحاضرات | /news"])]], ['padding' => 0]),
             $s([[$w('about', [
                 'title' => 'جامعة مرخّصة وتعاون مع ميديبول أنقرة',
@@ -45,7 +65,7 @@ return [
                 'subtitle' => 'اختر الكلية أو المعهد، وتصفّح مقرراته وكادره التدريسي.',
                 'services_title' => 'الخدمات الطلابية',
                 'services' => "الخطط الدرسية | /plans\nالجداول الدراسية | /schedules\nالتقويم الجامعي | /calendar\nبوابة الطالب | /login",
-            ])]], ['background' => '#14263d', 'text_color' => '#ffffff', 'padding' => 80]),
+            ])]], ['background' => '#0b0e12', 'text_color' => '#ffffff', 'padding' => 80]),
             $s([[$w('programs', ['title' => 'اختر طريقك في المهن الصحية'])]], ['padding' => 80]),
             $s([[$w('tiles', [
                 'title' => 'الحياة الجامعية والتدريب',
@@ -66,7 +86,7 @@ return [
     [
         'title' => 'عن الجامعة', 'slug' => 'about', 'is_home' => false,
         'blocks' => [
-            $s([[$w('heading', ['text' => 'عن الجامعة', 'level' => 'h1', 'size' => 44]), $w('text', ['html' => $about])]]),
+            $s([[$w('heading', ['text' => 'عن الجامعة', 'level' => 'h1', 'size' => 44]), $w('text', ['html' => $about, 'html_en' => (require __DIR__.'/english.php')['about_html']])]]),
             $s([
                 [$w('heading', ['text' => 'الرؤية', 'size' => 28]), $w('text', ['html' => '<p>أن تكون الجامعة من المؤسسات الرائدة في سوريا في الكليات والمعاهد الطبية.</p>'])],
                 [$w('heading', ['text' => 'الرسالة', 'size' => 28]), $w('text', ['html' => '<p>تعليم علمي وعملي حديث، وكادر مؤهل، ومخابر تدريبية، وخدمة للبحث العلمي والمجتمع.</p>'])],
