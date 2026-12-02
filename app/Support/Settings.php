@@ -39,22 +39,32 @@ final class Settings
         $this->values = null;
     }
 
-    /** Re-validates colours and fonts before they are printed inside a style tag. */
+    /**
+     * Text in the active language: the English twin ("key_en") when the page is English and
+     * the twin is filled in, otherwise the Arabic value.
+     */
+    public function t(string $key): string
+    {
+        if (app()->getLocale() === 'en' && trim($this->get($key.'_en')) !== '') {
+            return $this->get($key.'_en');
+        }
+
+        return $this->get($key);
+    }
+
+    /** Re-validates colours and font ids before they are printed inside a style tag. */
     public function themeCss(): string
     {
         $css = '';
-        foreach (['ink', 'primary', 'accent', 'leaf', 'surface'] as $name) {
+        foreach (['ink', 'primary', 'accent', 'petrol', 'surface'] as $name) {
             $value = $this->get('color_'.$name);
             if (preg_match('/^#[0-9a-fA-F]{6}$/', $value)) {
                 $css .= "--$name:$value;";
             }
         }
-        foreach (['display', 'body'] as $role) {
-            $font = $this->get('font_'.$role);
-            if (in_array($font, SettingsSchema::FONTS, true)) {
-                $css .= "--font-$role:'$font';";
-            }
-        }
+        // Stacks come from the catalogue, never from user input.
+        $css .= '--font-display:'.FontCatalog::stack('display', $this->get('font_display')).';';
+        $css .= '--font-body:'.FontCatalog::stack('body', $this->get('font_body')).';';
         $css .= '--radius:'.max(0, min(32, (int) $this->get('radius'))).'px;';
 
         return ":root{{$css}}";
@@ -62,9 +72,6 @@ final class Settings
 
     public function fontUrl(): string
     {
-        $families = array_unique(array_intersect([$this->get('font_display'), $this->get('font_body')], SettingsSchema::FONTS));
-        $query = implode('&', array_map(fn ($f) => 'family='.str_replace(' ', '+', $f).':wght@400;500;700;800', $families));
-
-        return 'https://fonts.googleapis.com/css2?'.($query ?: 'family=Cairo').'&display=swap';
+        return FontCatalog::stylesheet($this->get('font_display'), $this->get('font_body'));
     }
 }
