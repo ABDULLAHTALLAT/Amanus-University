@@ -11,7 +11,49 @@ final class WidgetRegistry
 {
     private const ALIGN = ['start' => 'يمين', 'center' => 'وسط', 'end' => 'يسار'];
 
+    /**
+     * Every widget with its fields. Each translatable field (text, textarea, richtext, lines) is
+     * followed automatically by an English twin named "<field>_en", so the inspector, the
+     * sanitiser and the renderer all learn about English from this one place.
+     */
     public static function widgets(): array
+    {
+        $widgets = self::definitions();
+
+        foreach ($widgets as $type => $widget) {
+            $fields = [];
+            foreach ($widget['fields'] as $name => $field) {
+                $fields[$name] = $field;
+                if (in_array($field[0], ['text', 'textarea', 'richtext', 'lines'], true)) {
+                    $fields[$name.'_en'] = [$field[0], $field[1].' (English)', ''];
+                }
+            }
+            $widgets[$type]['fields'] = $fields;
+        }
+
+        return $widgets;
+    }
+
+    /**
+     * Props as the visitor should see them: in English, a filled "<field>_en" replaces its Arabic field.
+     *
+     * @param  array<string, mixed>  $props  defaults already merged in
+     */
+    public static function localized(array $props, string $locale): array
+    {
+        if ($locale !== 'en') {
+            return $props;
+        }
+        foreach ($props as $name => $value) {
+            if (str_ends_with($name, '_en') && is_string($value) && trim(strip_tags($value)) !== '') {
+                $props[substr($name, 0, -3)] = $value;
+            }
+        }
+
+        return $props;
+    }
+
+    private static function definitions(): array
     {
         return [
             // Landing banner: headline, two buttons, an arched photo and a floating badge.

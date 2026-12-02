@@ -15,7 +15,7 @@
                 <div class="col" @if (! empty($editing)) data-column="{{ $index }}" @endif>
                     @foreach ($column as $widget)
                         <div class="widget widget--{{ $widget['type'] }}" @if (! empty($editing)) data-widget="{{ $widget['id'] }}" draggable="true" @endif>
-                            @includeIf('blocks.widgets.'.$widget['type'], ['p' => array_merge(\App\Support\Blocks\WidgetRegistry::defaults($widget['type']), $widget['props']), 'editing' => ! empty($editing)])
+                            @includeIf('blocks.widgets.'.$widget['type'], ['p' => \App\Support\Blocks\WidgetRegistry::localized(array_merge(\App\Support\Blocks\WidgetRegistry::defaults($widget['type']), $widget['props']), app()->getLocale()), 'editing' => ! empty($editing)])
                         </div>
                     @endforeach
                 </div>

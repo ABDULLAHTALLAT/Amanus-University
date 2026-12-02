@@ -29,7 +29,37 @@ final class AdminResources
     {
         abort_unless(in_array($key, self::keys(), true), 404);
 
-        return ['key' => $key] + self::{$key}() + ['admin_only' => false, 'with' => [], 'scope' => [], 'force' => []];
+        $config = ['key' => $key] + self::{$key}() + ['admin_only' => false, 'with' => [], 'scope' => [], 'force' => []];
+
+        return self::withEnglishFields($config);
+    }
+
+    /**
+     * Adds an optional "<field>_en" input after every translatable field of the model, so each
+     * resource form gets English boxes without repeating them in every definition.
+     */
+    private static function withEnglishFields(array $config): array
+    {
+        $model = new ($config['model']);
+        $translatable = method_exists($model, 'translatableAttributes') ? $model->translatableAttributes() : [];
+        if ($translatable === []) {
+            return $config;
+        }
+        $original = $config['fields'];
+        $config['fields'] = function (...$args) use ($original, $translatable) {
+            $result = [];
+            foreach ($original(...$args) as $name => $field) {
+                $result[$name] = $field;
+                if (in_array($name, $translatable, true) && in_array($field['type'], ['text', 'textarea', 'richtext'], true)) {
+                    $limit = $field['type'] === 'text' ? 255 : 100000;
+                    $result[$name.'_en'] = ['type' => $field['type'], 'label' => $field['label'].' (English)', 'rules' => ['nullable', 'string', 'max:'.$limit]];
+                }
+            }
+
+            return $result;
+        };
+
+        return $config;
     }
 
     private static function programOptions(): array
